@@ -1,0 +1,324 @@
+/* Custom Modern Fonts and Design Tokens */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+    --bg-main: #0b0f19;
+    --bg-card: #151d30;
+    --border-color: #222f4c;
+    --text-primary: #f3f4f6;
+    --text-muted: #9ca3af;
+    
+    /* Smooth transition color schemes */
+    --color-weak: #ef4444;
+    --color-fair: #f59e0b;
+    --color-good: #3b82f6;
+    --color-strong: #10b981;
+    
+    --accent: #6366f1;
+    --accent-hover: #4f46e5;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem 1rem;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 100%;
+    max-width: 1050px;
+}
+
+/* Header Styling */
+header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.logo-area {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+}
+
+.security-icon {
+    font-size: 2rem;
+    color: var(--accent);
+}
+
+header h1 {
+    font-size: 2.25rem;
+    font-weight: 700;
+    letter-spacing: -0.05em;
+}
+
+header p {
+    color: var(--text-muted);
+    font-size: 1rem;
+}
+
+/* Layout Grid */
+.main-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+@media (max-width: 768px) {
+    .main-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Base Card Styling with Glassmorphism highlights */
+.card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card:hover {
+    transform: translateY(-2px);
+}
+
+.card h2 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Inputs fields */
+.input-wrapper, .generated-output-box {
+    position: relative;
+    display: flex;
+    background: #0b0f19;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    margin-bottom: 1.5rem;
+    transition: all 0.2s ease;
+}
+
+.input-wrapper:focus-within, .generated-output-box:focus-within {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+}
+
+.input-wrapper input, .generated-output-box input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    padding: 1rem;
+    color: #fff;
+    font-size: 1.05rem;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.input-wrapper button, .generated-output-box button {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    padding: 0 1.25rem;
+    cursor: pointer;
+    font-size: 1.1rem;
+    transition: color 0.2s;
+}
+
+.input-wrapper button:hover, .generated-output-box button:hover {
+    color: #fff;
+}
+
+/* Password Strength Meter Animations */
+.meter-container {
+    margin-bottom: 1.75rem;
+}
+
+.meter-bar {
+    height: 8px;
+    background: #0b0f19;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 0.5rem;
+}
+
+#strength-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 10px;
+    transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.3s ease;
+}
+
+.fill-none { width: 0% !important; background: transparent; }
+.fill-weak { width: 25% !important; background-color: var(--color-weak); }
+.fill-fair { width: 50% !important; background-color: var(--color-fair); }
+.fill-good { width: 75% !important; background-color: var(--color-good); }
+.fill-strong { width: 100% !important; background-color: var(--color-strong); }
+
+.meter-label-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.875rem;
+    color: var(--text-muted);
+}
+
+#strength-text {
+    font-weight: 600;
+}
+
+/* Criteria List */
+.criteria-list {
+    list-style: none;
+}
+
+.criteria-list li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.9rem;
+    margin-bottom: 0.75rem;
+    color: var(--text-muted);
+    transition: color 0.25s, transform 0.25s;
+}
+
+.criteria-list li.valid {
+    color: var(--text-primary);
+}
+
+.status-icon {
+    font-size: 1rem;
+    transition: transform 0.2s ease;
+}
+
+.criteria-list li.valid .status-icon {
+    color: var(--color-strong);
+    content: "\f058"; /* Check circle fontawesome switch happens in JS */
+}
+
+.criteria-list li.invalid .status-icon {
+    color: #ef444455;
+}
+
+/* Configuration Sliders & Option Toggles */
+.slider-group {
+    margin-bottom: 1.5rem;
+}
+
+.slider-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+#length-val {
+    font-family: 'JetBrains Mono', monospace;
+    color: #fff;
+    font-weight: 600;
+}
+
+input[type="range"] {
+    width: 100%;
+    accent-color: var(--accent);
+    cursor: pointer;
+    background: #0b0f19;
+}
+
+.options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+@media (max-width: 480px) {
+    .options-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.toggle-option {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    cursor: pointer;
+    user-select: none;
+    color: var(--text-muted);
+}
+
+.toggle-option input {
+    display: none;
+}
+
+.custom-checkbox {
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--border-color);
+    border-radius: 4px;
+    display: inline-block;
+    position: relative;
+    background: #0b0f19;
+    transition: all 0.2s;
+}
+
+.toggle-option input:checked + .custom-checkbox {
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+.toggle-option input:checked + .custom-checkbox::after {
+    content: "✓";
+    position: absolute;
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+    left: 3px;
+    top: -1px;
+}
+
+/* Action Button */
+.primary-btn {
+    width: 100%;
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 1rem;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    transition: background 0.2s, transform 0.1s;
+}
+
+.primary-btn:hover {
+    background: var(--accent-hover);
+}
+
+.primary-btn:active {
+    transform: scale(0.98);
+}
